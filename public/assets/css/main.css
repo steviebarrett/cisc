@@ -4439,6 +4439,12 @@ body.lightbox-open {
   color: var(--color-text-secondary);
 }
 
+.page-thanks .insitution-comment {
+  margin: 0.5em 0 0.5em 2em;
+  font-size: var(--text-meta-label);
+  color: var(--color-text-secondary);
+}
+
 .page-thanks .funder-logos {
   display: flex;
   flex-direction: row;

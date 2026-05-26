@@ -353,6 +353,7 @@ $fullWidth = true;
                 <div class="institution-info">
                     <span class="institution-name"><a href="https://highlandvillage.novascotia.ca/" title="Baile nan Gàidheal | Highland Village Museum" target="_blank">Baile nan Gàidheal | Highland Village Museum</a></span>
                     <span class="institution-role">Community partner and folklife centre celebrating the story, language and living culture of Nova Scotia Gaels</span>
+                    <p class="insitution-comment">With special thanks to staff at the Village who assisted with transcriptions, notably Emily “Cookie” MacDonald, Colin Watson, and Lily Watson. We were also delighted to be able to launch the project from the Village and to promote the project through Village social media and publications.</p>
                 </div>
             </div>
 

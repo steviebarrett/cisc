@@ -131,6 +131,7 @@ $fullWidth = true;
                                     <li class="list-group-item">Nona MacDonald-Dyke, North Shore</li>
                                     <li class="list-group-item">Pauline MacDonald, Port Hawkesbury</li>
                                     <li class="list-group-item">Theresa MacDonell, Judique</li>
+                                    <li class="list-group-item">Frances MacEachen, Little Judique</li>
                                     <li class="list-group-item">Hughie "The Barber" MacEachen, Port Hawkesbury</li>
                                     <li class="list-group-item">Janice MacEachern, Troy</li>
                                     <li class="list-group-item">Ronnie MacEachen &amp; Bernadette Campbell, Hawthorne</li>
@@ -240,8 +241,22 @@ $fullWidth = true;
             </div>
         </div>
 
-        <p class="content-section-body">We are especially grateful to Dr. John Shaw, Professor Emeritus at the University of Edinburgh, whose fieldwork and scholarship lie at the foundation of this collection. Through his dedicated collecting and careful documentation, these voices were preserved and made available for future generations, enabling the work presented here.</p>
+        
+        <p class="content-section-body">We are grateful to the Honorable Allan MacEachern and Sister Margaret MacDonell for their vision and work in obtaining the funding for the original recording project.</p>
 
+            <p class="content-section-body">We are especially grateful to Dr. John Shaw, Professor Emeritus at the University of Edinburgh, whose
+                fieldwork and scholarship lie at the foundation of this collection. Through his dedicated collecting and
+                careful documentation, these voices were preserved and made available for future generations, enabling
+                the work presented here.</p>
+
+        <p class="content-section-body">We are also grateful for those who developed and cared so much for the collection:</p>
+        <ul>
+            <li>Dr. Ken Nilsen for his efforts to make the collection more accessible at the StFX Library, and for hiring
+                students to transfer the original card catalogue to an online database;</li>
+            <li>Dr. Jamie MacDonald for spearheading the original digitization project; and</li>
+            <li>Effie Rankin for all her work – past and present – transcribing, editing and supporting the team and the
+                community.</li>
+        </ul>
     </section>
 
     <section class="content-section">
@@ -281,6 +296,10 @@ $fullWidth = true;
             <li class="list-group-item">Bun is Bàrr</li>
             <li class="list-group-item">An Drochaid Eadarainn (Highland Village Museum)</li>
         </ul>
+
+        <p>Thanks also to John Charles Bauschatz for help with Google Sheets!</p>
+
+        <p>And thank you to all the community members who participated in our online Transcription Frolics!</p>
 
     </section>
 
@@ -353,7 +372,7 @@ $fullWidth = true;
                 <div class="institution-info">
                     <span class="institution-name"><a href="https://highlandvillage.novascotia.ca/" title="Baile nan Gàidheal | Highland Village Museum" target="_blank">Baile nan Gàidheal | Highland Village Museum</a></span>
                     <span class="institution-role">Community partner and folklife centre celebrating the story, language and living culture of Nova Scotia Gaels</span>
-                    <p class="insitution-comment">With special thanks to staff at the Village who assisted with transcriptions, notably Emily “Cookie” MacDonald, Colin Watson, and Lily Watson. We were also delighted to be able to launch the project from the Village and to promote the project through Village social media and publications.</p>
+                    <p class="insitution-comment">With special thanks to staff at the Village who assisted with transcriptions, notably Amber Buchanan, Emily “Cookie” MacDonald, Colin Watson, and Lily Watson. We were also delighted to be able to launch the project from the Village and to promote the project through Village social media and publications.</p>
                 </div>
             </div>
 

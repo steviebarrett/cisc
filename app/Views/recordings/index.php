@@ -121,31 +121,27 @@ $subgenresByGenreJson = json_encode($subgenresByGenreForFilter, JSON_UNESCAPED_U
             </div>
 
             <div class="filter-field subject-select-field">
-                <span class="filter-label">Cuspair | Subject</span>
+                <label class="filter-label" for="subject">
+                    Cuspair | Subject
+                </label>
 
-                <button type="button" class="filter-select subject-select-toggle">
-                    <?= e($selectedSubject ?: 'All') ?>
-                </button>
+                <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        class="filter-select"
+                        list="subject-list"
+                        value="<?= e($selectedSubject ?? '') ?>"
+                        placeholder="All"
+                        autocomplete="off"
+                >
 
-                <div class="subject-select-menu" hidden>
-                    <label class="subject-select-option">
-                        <input type="radio" name="subject" value="" <?= empty($selectedSubject) ? 'checked' : '' ?>>
-                        All
-                    </label>
-
+                <datalist id="subject-list">
                     <?php foreach (($subjects_all ?? []) as $s): ?>
                         <?php $subjectValue = trim((string)$s); ?>
-                        <label class="subject-select-option">
-                            <input
-                                    type="radio"
-                                    name="subject"
-                                    value="<?= e($subjectValue) ?>"
-                                    <?= $subjectValue === $selectedSubject ? 'checked' : '' ?>
-                            >
-                            <?= e($subjectValue) ?>
-                        </label>
+                        <option value="<?= e($subjectValue) ?>"></option>
                     <?php endforeach; ?>
-                </div>
+                </datalist>
             </div>
         </div>
 

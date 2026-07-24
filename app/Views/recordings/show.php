@@ -163,25 +163,30 @@ $transcriptionHtml = preg_replace('~<p\b[^>]*>\s*(?:&nbsp;|\x{00A0}|\s)*</p>~iu'
                     </div>
                     <?php endif; ?>
 
-
+<!-- !! temporarily disable composer data until info has been revised and updated -->
+<?php $displayComposerData = null; ?>
                     <!-- song only composer metadata -->
                     <?php if ($displayComposerData): ?>
 
                     <hr>
 
-                        <?php if ($composerName !== '' && $composerUrl !== ''): ?>
-                            <div class="metadata-row">
-                                <div class="metadata-label">Bàrd | Composer</div>
-                                <div class="metadata-value"><a href="<?= e($composerUrl) ?>"><?= e($composerName) ?></a></div>
-                            </div>
-                        <?php endif; ?>
 
                         <?php if (!empty($rec['composer_patronymic'])): ?>
                             <div class="metadata-row">
                                 <div class="metadata-label">Sloinneadh a’ Bhàird | Composer Patronymic</div>
-                                <div class="metadata-value"><?= trim($rec["composer_patronymic"]) ?></div>
+                                <div class="metadata-value"><a href="<?= e($composerUrl) ?>"><?= trim($rec["composer_patronymic"]) ?></a></div>
                             </div>
                         <?php endif; ?>
+
+
+                        <?php if ($composerName !== '' && $composerUrl !== ''): ?>
+                            <div class="metadata-row">
+                                <div class="metadata-label">Bàrd | Composer</div>
+                                <div class="metadata-value"><?= e($composerName) ?></div>
+                            </div>
+                        <?php endif; ?>
+
+
 
                         <?php if (!empty($rec['composer_dates'])): ?>
                             <div class="metadata-row">

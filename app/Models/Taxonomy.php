@@ -88,4 +88,20 @@ final class Taxonomy {
 
         return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
+
+    public static function placesOrigin(): array {
+        $pdo = DB::pdo();
+        $sql = <<<SQL
+            SELECT DISTINCT place_of_origin
+                FROM recording
+                WHERE place_of_origin IS NOT NULL
+                AND place_of_origin <> ''
+                ORDER BY place_of_origin;
+SQL;
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
+
+    }
 }

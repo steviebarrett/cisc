@@ -18,6 +18,7 @@ final class RecordingController extends Controller {
         $params = [
             'q' => trim((string)($_GET['q'] ?? '')),
             'place' => trim((string)($_GET['place'] ?? '')),
+            'placeOrigin' => trim((string)($_GET['placeOrigin'] ?? '')),
             'genre' => trim((string)($_GET['genre'] ?? '')),
             'subgenre'  => get_array('subgenre'),
             'subgenres' => get_array('subgenre'),
@@ -42,6 +43,7 @@ final class RecordingController extends Controller {
             'subgenres_by_genre' => Taxonomy::subgenresByGenre(),
             'subjects_all'  => Taxonomy::subjects(),
             'places_all' => Taxonomy::places(1500),
+            'places_origin_all' => Taxonomy::placesOrigin(),
         ]);
     }
 

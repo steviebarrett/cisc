@@ -1,4 +1,5 @@
 <?php
+
 $title = 'Rannsaich | Search';
 
 $activeNav = 'recordings';
@@ -9,6 +10,7 @@ $fullWidth = true;
 $params = array_merge([
     'q' => '',
     'place' => '',
+    'placeOrigin' => '',
     'genre' => '',
     'subgenre' => [],
     'subject' => [],
@@ -22,6 +24,7 @@ $params = array_merge([
 
 $kw = trim((string)($params['q'] ?? ''));
 $place = trim((string)($params['place'] ?? ''));
+$placeOrigin = trim((string)($params['placeOrigin'] ?? ''));
 $sort = (string)($params['sort'] ?? 'date_desc');
 $perPage = (int)($params['per_page'] ?? 20);
 $transcriptionQ = trim((string)($params['transcription_q'] ?? ''));
@@ -80,6 +83,30 @@ $subgenresByGenreJson = json_encode($subgenresByGenreForFilter, JSON_UNESCAPED_U
                 <span class="filter-label">Rannsaich na tar-sgrìobhaidhean | Search the transcriptions</span>
                 <input type="text" class="filter-input" name="transcription_q" value="<?= e($transcriptionQ) ?>" placeholder="Rannsaich na tar-sgrìobhaidhean … | Search the transcriptions…">
             </div>
+
+            <div class="filter-field subject-select-field">
+                <label class="filter-label" for="subject">
+                    Cuspair | Subject
+                </label>
+
+                <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        class="filter-select"
+                        list="subject-list"
+                        value="<?= e($selectedSubject ?? '') ?>"
+                        placeholder="All"
+                        autocomplete="off"
+                >
+
+                <datalist id="subject-list">
+                    <?php foreach (($subjects_all ?? []) as $s): ?>
+                        <?php $subjectValue = trim((string)$s); ?>
+                        <option value="<?= e($subjectValue) ?>"></option>
+                    <?php endforeach; ?>
+                </datalist>
+            </div>
         </div>
 
         <div class="filter-row filter-row-selects">
@@ -90,6 +117,17 @@ $subgenresByGenreJson = json_encode($subgenresByGenreForFilter, JSON_UNESCAPED_U
                     <?php foreach (($places_all ?? []) as $p): ?>
                     <?php $placeValue = trim((string)$p); ?>
                     <option value="<?= e($placeValue) ?>" <?= $placeValue === $place ? 'selected' : '' ?>><?= e($placeValue) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
+            <div class="filter-field">
+                <span class="filter-label">Àite Tùsail | Place of Origin</span>
+                <select class="filter-select filter-select-place-origin js-searchable-select" name="placeOrigin" data-placeholder="All places">
+                    <option value="">All places</option>
+                    <?php foreach (($places_origin_all ?? []) as $p): ?>
+                        <?php $placeValue = trim((string)$p); ?>
+                        <option value="<?= e($placeValue) ?>" <?= $placeValue === $placeOrigin ? 'selected' : '' ?>><?= e($placeValue) ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
@@ -120,29 +158,7 @@ $subgenresByGenreJson = json_encode($subgenresByGenreForFilter, JSON_UNESCAPED_U
                 </select>
             </div>
 
-            <div class="filter-field subject-select-field">
-                <label class="filter-label" for="subject">
-                    Cuspair | Subject
-                </label>
 
-                <input
-                        type="text"
-                        id="subject"
-                        name="subject"
-                        class="filter-select"
-                        list="subject-list"
-                        value="<?= e($selectedSubject ?? '') ?>"
-                        placeholder="All"
-                        autocomplete="off"
-                >
-
-                <datalist id="subject-list">
-                    <?php foreach (($subjects_all ?? []) as $s): ?>
-                        <?php $subjectValue = trim((string)$s); ?>
-                        <option value="<?= e($subjectValue) ?>"></option>
-                    <?php endforeach; ?>
-                </datalist>
-            </div>
         </div>
 
         <div class="filter-row-options">

@@ -12,6 +12,7 @@ final class RecordingSearch
     {
         $q     = trim((string)($params['q'] ?? ''));
         $place = trim((string)($params['place'] ?? ''));
+        $placeOrigin = trim((string)($params['placeOrigin'] ?? ''));
 
         $genre = trim((string)($params['genre'] ?? ''));
 
@@ -115,6 +116,11 @@ final class RecordingSearch
             $bind[':place1'] = '%' . $place . '%';
             $bind[':place2'] = '%' . $place . '%';
             $bind[':place3'] = '%' . $place . '%';
+        }
+
+        if ($placeOrigin !== '') {
+            $where[] = "r.place_of_origin LIKE :placeOrigin";
+            $bind[':placeOrigin'] = $placeOrigin;
         }
 
         if ($genre !== '') {

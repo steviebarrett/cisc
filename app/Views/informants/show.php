@@ -4,11 +4,14 @@ $headerTitle = 'Informants';
 $bodyClass = 'page-informant-detail';
 $fullWidth = true;
 
+
 $nameGaelic = trim((string)(($inf['ainm'] ?? '') . ' ' . ($inf['cinneadh'] ?? '')));
 
 $patronymic = $inf['patronymic'] ?? $nameGaelic;
 $nameEnglish = trim((string)(($inf['first_name'] ?? '') . ' ' . ($inf['last_name'] ?? '')));
 $nameDisplay = $nameEnglish !== '' ? $nameEnglish : trim((string)($inf['informant_id'] ?? ''));
+
+$nickname = (string)$inf['nickname'] ?? '';
 
 $title = $nameDisplay;
 if ($nameGaelic !== '') {
@@ -123,6 +126,13 @@ $biographyHtml = preg_replace('~<p\b[^>]*>\s*(?:&nbsp;|\x{00A0}|\s)*</p>~iu', ''
                         <span class="metadata-label">Ainm Gàidhlig | Gaelic Name</span>
                         <span class="metadata-value"><?= e(trim((string)$nameGaelic)) ?></span>
                     </div>
+                    <?php endif; ?>
+
+                    <?php if (!empty($nickname)): ?>
+                        <div class="metadata-pair">
+                            <span class="metadata-label"> Far-Ainm | Familiar Name</span>
+                            <span class="metadata-value"><?= e(trim($nickname)) ?></span>
+                        </div>
                     <?php endif; ?>
 
                     <?php if (!empty($inf['maiden_name'])): ?>

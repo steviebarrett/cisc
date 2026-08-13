@@ -126,7 +126,7 @@ $bodyClass = 'page-homepage';
 <section class="collection-intro">
     <h2 class="collection-intro-heading">Mun a’ Chruinneachadh | About the Collection</h2>
 
-    <p class="collection-intro-text">Sruth nan Gàidheal (Gaelstream) is a digital archive of Scottish Gaelic oral traditions from Cape Breton, Nova Scotia. The collection preserves over 2,000 recordings of songs, stories, beliefs, proverbs, and customs from 161 tradition bearers across the island.</p>
+    <p class="collection-intro-text">Sruth nan Gàidheal (Gaelstream) is a digital archive of Scottish Gaelic oral traditions from Cape Breton, Nova Scotia. Drawing on materials held at St. Francis Xavier University, the collection preserves over 2,000 recordings of songs, stories, beliefs, proverbs, and customs from 161 tradition bearers across the island.</p>
 
     <p class="collection-intro-text">These recordings, gathered mostly between the late 1970s and early 1980s, capture a living tradition carried from the Scottish Highlands and Islands to Nova Scotia. Each voice connects Cape Breton to communities in the Scottish Gàidhealtachd – a bridge of language, music, and memory across the Atlantic.</p>
 

@@ -42,10 +42,70 @@ final class RecordingSearch
         $where = [];
         $bind  = [];
 
+        $relevanceOrder = [];
+
         if ($q !== '') {
-            $where[] = "CONCAT_WS(' ', r.title, r.alt_title, r.first_line_chorus, r.first_line_verse, r.notes1_additional_info,
-                i.biography_text, c.biography_text) LIKE :q";
+            $nameParts = preg_split('/\s+/', $q, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+            $nameWhere = [];
+
+            foreach ($nameParts as $idx => $namePart) {
+                $firstWherePlaceholder = ":q_first_name_{$idx}";
+                $lastWherePlaceholder = ":q_last_name_{$idx}";
+                $gaelicFirstWherePlaceholder = ":q_ainm_{$idx}";
+                $gaelicLastWherePlaceholder = ":q_cinneadh_{$idx}";
+                $nicknameWherePlaceholder = ":q_nickname_{$idx}";
+                $firstRankPlaceholder = ":q_first_name_rank_{$idx}";
+                $lastRankPlaceholder = ":q_last_name_rank_{$idx}";
+                $gaelicFirstRankPlaceholder = ":q_ainm_rank_{$idx}";
+                $gaelicLastRankPlaceholder = ":q_cinneadh_rank_{$idx}";
+                $nicknameRankPlaceholder = ":q_nickname_rank_{$idx}";
+
+                $nameWhere[] = "(
+                    i.first_name LIKE {$firstWherePlaceholder}
+                    OR i.last_name LIKE {$lastWherePlaceholder}
+                    OR i.ainm LIKE {$gaelicFirstWherePlaceholder}
+                    OR i.cinneadh LIKE {$gaelicLastWherePlaceholder}
+                    OR i.nickname LIKE {$nicknameWherePlaceholder}
+                )";
+                $relevanceOrder[] = "CASE WHEN i.first_name LIKE {$firstRankPlaceholder} THEN 2 ELSE 0 END";
+                $relevanceOrder[] = "CASE WHEN i.last_name LIKE {$lastRankPlaceholder} THEN 2 ELSE 0 END";
+                $relevanceOrder[] = "CASE WHEN i.ainm LIKE {$gaelicFirstRankPlaceholder} THEN 2 ELSE 0 END";
+                $relevanceOrder[] = "CASE WHEN i.cinneadh LIKE {$gaelicLastRankPlaceholder} THEN 2 ELSE 0 END";
+                $relevanceOrder[] = "CASE WHEN i.nickname LIKE {$nicknameRankPlaceholder} THEN 1 ELSE 0 END";
+
+                $namePartPattern = '%' . $namePart . '%';
+                $bind[$firstWherePlaceholder] = $namePartPattern;
+                $bind[$lastWherePlaceholder] = $namePartPattern;
+                $bind[$gaelicFirstWherePlaceholder] = $namePartPattern;
+                $bind[$gaelicLastWherePlaceholder] = $namePartPattern;
+                $bind[$nicknameWherePlaceholder] = $namePartPattern;
+                $bind[$firstRankPlaceholder] = $namePartPattern;
+                $bind[$lastRankPlaceholder] = $namePartPattern;
+                $bind[$gaelicFirstRankPlaceholder] = $namePartPattern;
+                $bind[$gaelicLastRankPlaceholder] = $namePartPattern;
+                $bind[$nicknameRankPlaceholder] = $namePartPattern;
+            }
+
+            $where[] = "(CONCAT_WS(' ', r.title, r.alt_title, r.first_line_chorus, r.first_line_verse, r.notes1_additional_info,
+                i.biography_text, c.biography_text) LIKE :q
+                OR EXISTS (
+                    SELECT 1
+                    FROM recording_subject qrs
+                    JOIN subject qs ON qs.subject_id = qrs.subject_id
+                    WHERE qrs.recording_id = r.recording_id
+                      AND qs.name LIKE :q_subject
+                )
+                OR (" . implode(' AND ', $nameWhere) . '))';
             $bind[':q'] = '%' . $q . '%';
+            $bind[':q_subject'] = '%' . $q . '%';
+            $bind[':q_english_name_exact'] = $q;
+            $bind[':q_gaelic_name_exact'] = $q;
+
+            array_unshift(
+                $relevanceOrder,
+                "CASE WHEN TRIM(CONCAT_WS(' ', i.ainm, i.cinneadh)) = :q_gaelic_name_exact THEN 100 ELSE 0 END",
+                "CASE WHEN TRIM(CONCAT_WS(' ', i.first_name, i.last_name)) = :q_english_name_exact THEN 100 ELSE 0 END"
+            );
         }
 
         if ($place !== '') {
@@ -118,6 +178,10 @@ final class RecordingSearch
             'title_desc' => 'r.title DESC',
             default      => 'r.recording_date DESC',
         };
+
+        if ($relevanceOrder !== []) {
+            $orderBy = '(' . implode(' + ', $relevanceOrder) . ") DESC, {$orderBy}";
+        }
 
         $sql = "
             SELECT r.*, i.biography_text as inf_biography_text, c.biography_text as cmp_biography_text,

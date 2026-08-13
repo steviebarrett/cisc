@@ -163,58 +163,7 @@ $transcriptionHtml = preg_replace('~<p\b[^>]*>\s*(?:&nbsp;|\x{00A0}|\s)*</p>~iu'
                     </div>
                     <?php endif; ?>
 
-<!-- !! temporarily disable composer data until info has been revised and updated -->
-<?php $displayComposerData = null; ?>
-                    <!-- song only composer metadata -->
-                    <?php if ($displayComposerData): ?>
 
-                    <hr>
-
-
-                        <?php if (!empty($rec['composer_patronymic'])): ?>
-                            <div class="metadata-row">
-                                <div class="metadata-label">Sloinneadh a’ Bhàird | Composer Patronymic</div>
-                                <div class="metadata-value"><a href="<?= e($composerUrl) ?>"><?= trim($rec["composer_patronymic"]) ?></a></div>
-                            </div>
-                        <?php endif; ?>
-
-
-                        <?php if ($composerName !== '' && $composerUrl !== ''): ?>
-                            <div class="metadata-row">
-                                <div class="metadata-label">Bàrd | Composer</div>
-                                <div class="metadata-value"><?= e($composerName) ?></div>
-                            </div>
-                        <?php endif; ?>
-
-
-
-                        <?php if (!empty($rec['composer_dates'])): ?>
-                            <div class="metadata-row">
-                                <div class="metadata-label">Cinn-Latha a’ Bhàird | Composer Dates</div>
-                                <div class="metadata-value"><?= trim($rec["composer_dates"]) ?></div>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if (!empty($rec['composer_community'])): ?>
-                            <div class="metadata-row">
-                                <div class="metadata-label">Àite Thusail a’ Bhàird | Composer’s Place of Origin</div>
-                                <div class="metadata-value">
-                                    <?= trim($rec["composer_community"]) ?>
-                                    <?= empty($rec["composer_county"]) ? '' : ' (' . trim($rec["composer_county"]) . ')' ?>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if (!empty($rec['composer_tradition'])): ?>
-                            <div class="metadata-row">
-                                <div class="metadata-label">Dualchas a' Bhàird | Composer's Tradition</div>
-                                <div class="metadata-value"><?= trim($rec["composer_tradition"]) ?></div>
-                            </div>
-                        <?php endif; ?>
-
-                    <hr>
-
-                    <?php endif; ?>
 
                     <!-- end of song only metadata -->
 
@@ -333,6 +282,24 @@ $transcriptionHtml = preg_replace('~<p\b[^>]*>\s*(?:&nbsp;|\x{00A0}|\s)*</p>~iu'
                     <a href="<?= e($informantUrl) ?>" class="informant-link">Faic pròifil | view profile <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i></a>
                     <?php endif; ?>
                 </div>
+                <?php endif; ?>
+
+                <?php if ($composerName !== ''): ?>
+                    <div class="card informant-card">
+                        <h5>Bàrd</h5>
+                        <div class="informant-name">
+                            <?php if ($composerUrl !== ''): ?>
+                                <a href="<?= e($composerUrl) ?>"><?= e($composerName) ?></a>
+                            <?php else: ?>
+                                <?= e($composerName) ?>
+                            <?php endif; ?>
+                        </div>
+
+                        <?php if ($rec["composer_community"] !== ''): ?><span class="informant-detail-light"><?= e($rec["composer_community"]) ?></span><?php endif; ?>
+                        <?php if ($composerUrl !== ''): ?>
+                            <a href="<?= e($composerUrl) ?>" class="informant-link">Faic pròifil | view profile <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i></a>
+                        <?php endif; ?>
+                    </div>
                 <?php endif; ?>
             </div>
         </div>

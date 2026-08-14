@@ -31,6 +31,9 @@ $genreClassMap = [
         <a href="<?= e(base_path('/recordings')) ?>">&larr; Back to recordings</a>
     </div>
 
+
+    <h1>Bàrd</h1>
+
     <div class="profile-header">
 
         <div class="profile-info-column">

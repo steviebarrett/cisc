@@ -295,7 +295,9 @@ $transcriptionHtml = preg_replace('~<p\b[^>]*>\s*(?:&nbsp;|\x{00A0}|\s)*</p>~iu'
                             <?php endif; ?>
                         </div>
 
-                        <?php if ($rec["composer_community"] !== ''): ?><span class="informant-detail-light"><?= e($rec["composer_community"]) ?></span><?php endif; ?>
+                        <?php if (($rec["composer_community"] ?? '') !== ''): ?>
+                            <span class="informant-detail-light"><?= e($rec["composer_community"]) ?></span>
+                        <?php endif; ?>
                         <?php if ($composerUrl !== ''): ?>
                             <a href="<?= e($composerUrl) ?>" class="informant-link">Faic pròifil | view profile <i data-lucide="arrow-right" class="icon-sm" aria-hidden="true"></i></a>
                         <?php endif; ?>

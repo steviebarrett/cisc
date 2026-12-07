@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap");
-
 html,
 body {
     margin: 0;
@@ -28,13 +26,13 @@ body {
     max-height: var(--app-viewport-height);
     margin: 0;
     overflow: hidden;
-    font-family: "Noto Sans", sans-serif;
+    font-family: var(--font-primary);
     /* font-style: normal; */
     /* font-weight: 400; */
     /* font-size: 18px; */
     /* line-height: 33.75px; */
-    /* color: #192930; */
-    background: #ffffff;
+    /* color: var(--color-text-primary); */
+    background: var(--color-surface-card);
 }
 
 .content {
@@ -55,8 +53,8 @@ body {
     box-sizing: border-box;
     padding: 18px;
     overflow: hidden;
-    background: #ffffff;
-    border-right: 1px solid rgba(25, 41, 48, 0.08);
+    background: var(--color-surface-card);
+    border-right: 1px solid var(--color-border);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -90,10 +88,10 @@ body {
 .recordings-link-btn {
     display: inline-block;
     padding: 8px 12px;
-    border: 1px solid rgba(25, 41, 48, 0.15);
+    border: 1px solid var(--color-border);
     border-radius: 999px;
-    background: #ffffff;
-    color: #1f5f99;
+    background: var(--color-surface-card);
+    color: var(--color-primary);
     text-decoration: none;
     font-size: 12px;
     font-weight: 700;
@@ -110,8 +108,8 @@ body {
 
 .person-page-link-btn:hover,
 .recordings-link-btn:hover {
-    border-color: #8cc7ea;
-    color: #8cc7ea;
+    border-color: var(--color-text-secondary);
+    color: var(--color-text-secondary);
 }
 
 .side-panel-mode-toggle {
@@ -128,26 +126,26 @@ body {
 }
 
 details.person-card.selected {
-    border-left: 6px solid #1f5f99;
+    border-left: 6px solid var(--color-primary);
     transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(25, 41, 48, 0.08);
+    box-shadow: 0 2px 8px var(--color-border);
 }
 
 details.person-card.selected > summary {
-    background: rgba(31, 95, 153, 0.08);
-    color: #1f5f99;
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+    color: var(--color-primary);
 }
 
 details.person-card.selected .english-highlight-person {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
 }
 
 details.person-card.selected > summary::after {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
 }
 
 details.person-card.selected .separator-accent {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
 }
 
 .mode-btn {
@@ -157,10 +155,10 @@ details.person-card.selected .separator-accent {
     min-width: 0;
     max-width: 100%;
     padding: 10px 7px 9px 7px;
-    border: 1px solid rgba(25, 41, 48, 0.15);
-    border-bottom: 1px solid rgba(25, 41, 48, 0.12);
-    background: #f4f8fb;
-    color: #192930;
+    border: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
     font-size: 13px;
     font-weight: 700;
     text-transform: none;
@@ -177,38 +175,38 @@ details.person-card.selected .separator-accent {
 }
 
 .mode-btn.active {
-    background: #ffffff;
-    color: #1f5f99;
-    border-color: rgba(25, 41, 48, 0.12);
-    border-bottom-color: #ffffff;
+    background: var(--color-surface-card);
+    color: var(--color-primary);
+    border-color: var(--color-border);
+    border-bottom-color: var(--color-surface-card);
     box-shadow: none;
     z-index: 4;
 }
 
 .mode-btn .gaelic-dark {
-    color: #1f5f99;
+    color: var(--color-primary);
 }
 
 .mode-btn .english-accent {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
 }
 
 .mode-btn .separator-accent {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     display: inline-block;
     margin: 0 0.28em;
 }
 
 .mode-btn.active .gaelic-dark {
-    color: #1f5f99;
+    color: var(--color-primary);
 }
 
 .mode-btn.active .english-accent {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
 }
 
 .mode-btn.active .separator-accent {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
 }
 
 .mode-btn .gaelic-dark,
@@ -226,8 +224,8 @@ details.person-card.selected .separator-accent {
     min-height: 0;
     overflow: hidden;
     flex-direction: column;
-    background: #ffffff;
-    border: 1px solid rgba(25, 41, 48, 0.12);
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
     border-radius: 0 8px 8px 8px;
     padding: 14px 14px 12px 14px;
     box-sizing: border-box;
@@ -268,7 +266,7 @@ details.person-card.selected .separator-accent {
 }
 
 .place-sort-label {
-    color: rgba(25, 41, 48, 0.68);
+    color: var(--color-text-secondary);
     font-weight: 700;
 }
 
@@ -290,11 +288,11 @@ details.person-card.selected .separator-accent {
 }
 
 .place-sort-btn.sort-gd {
-    color: #1f5f99;
+    color: var(--color-primary);
 }
 
 .place-sort-btn.sort-en {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
 }
 
 .place-sort-btn:hover {
@@ -303,7 +301,7 @@ details.person-card.selected .separator-accent {
 
 .place-sort-btn.active {
     font-weight: 700;
-    border-bottom-color: #8cc7ea;
+    border-bottom-color: var(--color-text-secondary);
     opacity: 1;
 }
 
@@ -313,7 +311,7 @@ details.person-card.selected .separator-accent {
 }
 
 .place-sort-separator {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     font-weight: 700;
 }
 
@@ -326,8 +324,8 @@ details.person-card.selected .separator-accent {
     transition:
         opacity 0.14s ease,
         transform 0.14s ease;
-    background: rgba(25, 41, 48, 0.96);
-    color: #ffffff;
+    background: var(--color-text-secondary);
+    color: var(--color-surface-card);
     border-radius: 999px;
     padding: 6px 10px;
     font-size: 12px;
@@ -380,7 +378,7 @@ details.person-card.selected .separator-accent {
     box-shadow: none;
     text-align: left;
     cursor: pointer;
-    color: #192930;
+    color: var(--color-text-primary);
     font: inherit;
     line-height: 1.25;
     appearance: none;
@@ -389,11 +387,11 @@ details.person-card.selected .separator-accent {
 }
 
 .tradition-community-list .informant-row:hover {
-    background: rgba(31, 95, 153, 0.06);
+    background: color-mix(in srgb, var(--color-primary) 6%, transparent);
 }
 
 .tradition-community-list .informant-row.active {
-    background: rgba(31, 95, 153, 0.11);
+    background: color-mix(in srgb, var(--color-primary) 11%, transparent);
 }
 
 .place-list-detail .tradition-community-pane {
@@ -404,14 +402,14 @@ details.person-card.selected .separator-accent {
     width: 100%;
     text-align: left;
     padding: 8px 10px;
-    border: 1px solid rgba(25, 41, 48, 0.08);
-    border-left: 4px solid rgba(140, 199, 234, 0.55);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid color-mix(in srgb, var(--color-secondary) 55%, transparent);
     border-radius: 6px;
-    background: #ffffff;
+    background: var(--color-surface-card);
     cursor: pointer;
     font: inherit;
     line-height: 1.25;
-    color: #192930;
+    color: var(--color-text-primary);
     transition:
         border-color 0.14s ease,
         box-shadow 0.14s ease,
@@ -420,13 +418,13 @@ details.person-card.selected .separator-accent {
 }
 
 .tradition-community-btn:hover {
-    border-color: #8cc7ea;
+    border-color: var(--color-text-secondary);
 }
 
 .tradition-community-btn.active {
-    border-left-color: #1f5f99;
-    background: rgba(31, 95, 153, 0.06);
-    box-shadow: 0 2px 8px rgba(25, 41, 48, 0.08);
+    border-left-color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+    box-shadow: 0 2px 8px var(--color-border);
     transform: translateY(-1px);
 }
 
@@ -434,14 +432,14 @@ details.person-card.selected .separator-accent {
     width: 100%;
     text-align: left;
     padding: 8px 10px;
-    border: 1px solid rgba(25, 41, 48, 0.08);
-    border-left: 4px solid rgba(140, 199, 234, 0.55);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid color-mix(in srgb, var(--color-secondary) 55%, transparent);
     border-radius: 6px;
-    background: #ffffff;
+    background: var(--color-surface-card);
     cursor: pointer;
     font: inherit;
     line-height: 1.25;
-    color: #192930;
+    color: var(--color-text-primary);
     transition:
         border-color 0.14s ease,
         box-shadow 0.14s ease,
@@ -466,7 +464,7 @@ details.person-card.selected .separator-accent {
     right: 10px;
     top: 50%;
     transform: translateY(-50%);
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     font-size: 0.95rem;
     font-weight: 700;
 }
@@ -476,13 +474,13 @@ details.person-card.selected .separator-accent {
 }
 
 .place-list-btn:hover {
-    border-color: #8cc7ea;
+    border-color: var(--color-text-secondary);
 }
 
 .place-list-btn.active {
-    border-left-color: #1f5f99;
-    background: rgba(31, 95, 153, 0.06);
-    box-shadow: 0 2px 8px rgba(25, 41, 48, 0.08);
+    border-left-color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+    box-shadow: 0 2px 8px var(--color-border);
     transform: translateY(-1px);
     animation: placeSelectPulse 0.18s ease-out;
 }
@@ -490,11 +488,11 @@ details.person-card.selected .separator-accent {
 @keyframes placeSelectPulse {
     0% {
         transform: translateY(0);
-        box-shadow: 0 1px 2px rgba(25, 41, 48, 0.03);
+        box-shadow: 0 1px 2px var(--color-border);
     }
     100% {
         transform: translateY(-1px);
-        box-shadow: 0 2px 8px rgba(25, 41, 48, 0.08);
+        box-shadow: 0 2px 8px var(--color-border);
     }
 }
 
@@ -530,9 +528,9 @@ details.person-card.selected .separator-accent {
 .place-list-detail .informants-pane {
     margin-top: 4px;
     padding: 10px 12px 2px 12px;
-    border: 1px solid rgba(25, 41, 48, 0.06);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
-    background: #f7fbfe;
+    background: var(--color-surface);
     box-shadow: none;
     overflow: visible;
 }
@@ -546,7 +544,7 @@ details.person-card.selected .separator-accent {
     margin-top: 3px;
     font-size: 11px;
     line-height: 14px;
-    color: rgba(25, 41, 48, 0.72);
+    color: var(--color-text-secondary);
     text-transform: uppercase;
 }
 
@@ -588,7 +586,7 @@ details.person-card.selected .separator-accent {
     overflow-y: auto;
     padding-top: 4px;
     padding-right: 4px;
-    border-top: 1px solid rgba(25, 41, 48, 0.08);
+    border-top: 1px solid var(--color-border);
     box-sizing: border-box;
 }
 
@@ -625,9 +623,9 @@ details.person-card.selected .separator-accent {
 .map-reset-btn {
     position: static;
     padding: 8px 12px;
-    border: 1px solid rgba(25, 41, 48, 0.15);
-    background: #ffffff;
-    color: #192930;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-card);
+    color: var(--color-text-primary);
     font-size: 14px;
     font-weight: 700;
     text-transform: uppercase;
@@ -637,8 +635,8 @@ details.person-card.selected .separator-accent {
 
 .map-reset-btn:hover,
 .mode-btn:hover {
-    border-color: #8cc7ea;
-    color: #8cc7ea;
+    border-color: var(--color-text-secondary);
+    color: var(--color-text-secondary);
 }
 
 .top-map-buttons {
@@ -669,9 +667,9 @@ details.person-card.selected .separator-accent {
     align-items: center;
     justify-content: center;
     min-height: 0;
-    border: 1px solid rgba(25, 41, 48, 0.08);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
-    background: rgba(25, 41, 48, 0.035);
+    background: var(--color-border);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
     padding: 18px 14px;
 }
@@ -682,7 +680,7 @@ details.person-card.selected .separator-accent {
 }
 
 .overlay-empty-gaelic {
-    color: #1f5f99;
+    color: var(--color-primary);
     font-size: 12px;
     line-height: 17px;
     font-weight: 700;
@@ -690,7 +688,7 @@ details.person-card.selected .separator-accent {
 }
 
 .overlay-empty-english {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     font-size: 12px;
     line-height: 17px;
     font-weight: 700;
@@ -715,8 +713,8 @@ details.person-card.selected .separator-accent {
     height: var(--floating-panel-height);
     overflow: hidden;
     background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(25, 41, 48, 0.1);
-    border-left: 4px solid #8cc7ea;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-text-secondary);
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     display: flex;
@@ -761,7 +759,7 @@ details.person-card.selected .separator-accent {
     display: flex;
     flex-direction: column;
     padding-bottom: 10px;
-    border-bottom: 1px solid rgba(25, 41, 48, 0.08);
+    border-bottom: 1px solid var(--color-border);
     transition: opacity 180ms ease;
 }
 
@@ -836,7 +834,7 @@ details.person-card.selected .separator-accent {
 
 .scot-main-selected-place-label .gaelic,
 .scot-inset-selected-place-label .gaelic {
-    color: #1f5f99;
+    color: var(--color-primary);
     font-size: var(--label-font-size);
     font-weight: 700;
     line-height: var(--label-line-height);
@@ -844,7 +842,7 @@ details.person-card.selected .separator-accent {
 
 .scot-main-selected-place-label .english,
 .scot-inset-selected-place-label .english {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     font-size: var(--label-font-size);
     font-weight: 700;
     line-height: var(--label-line-height);
@@ -852,7 +850,7 @@ details.person-card.selected .separator-accent {
 
 .scot-main-selected-place-label .separator,
 .scot-inset-selected-place-label .separator {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     font-size: var(--label-font-size);
     font-weight: 700;
     line-height: var(--label-line-height);
@@ -889,7 +887,7 @@ details.person-card.selected .separator-accent {
         line-height: 16px;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: rgba(25, 41, 48, 0.72);
+        color: var(--color-text-secondary);
     }
     
     .index-controls-left {
@@ -967,17 +965,17 @@ details.person-card.selected .separator-accent {
     line-height: 16px;
     font-weight: 700;
     text-decoration: underline;
-    text-decoration-color: #8cc7ea;
+    text-decoration-color: var(--color-text-secondary);
     text-underline-offset: 2px;
 }
 
 .traditions-show-all-btn .gaelic-dark {
-    color: #1f5f99;
+    color: var(--color-primary);
 }
 
 .traditions-show-all-btn .english-accent,
 .traditions-show-all-btn .separator-accent {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
 }
 
 .traditions-show-all-btn .separator-accent {
@@ -990,7 +988,7 @@ details.person-card.selected .separator-accent {
 }
 
 .traditions-show-all-btn:focus-visible {
-    outline: 2px solid rgba(140, 199, 234, 0.55);
+    outline: 2px solid color-mix(in srgb, var(--color-secondary) 55%, transparent);
     outline-offset: 3px;
     border-radius: 3px;
 }
@@ -1007,9 +1005,9 @@ details.person-card.selected .separator-accent {
     width: 22px;
     height: 22px;
     padding: 0;
-    border: 1px solid rgba(25, 41, 48, 0.15);
-    background: #ffffff;
-    color: #192930;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-card);
+    color: var(--color-text-primary);
     font-size: 14px;
     font-weight: 700;
     line-height: 1;
@@ -1019,15 +1017,15 @@ details.person-card.selected .separator-accent {
 }
 
 .people-detail-btn:hover {
-    border-color: #8cc7ea;
-    color: #8cc7ea;
+    border-color: var(--color-text-secondary);
+    color: var(--color-text-secondary);
 }
 
 .tiny-btn {
     padding: 4px 8px;
-    border: 1px solid rgba(25, 41, 48, 0.15);
-    background: #ffffff;
-    color: #192930;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-card);
+    color: var(--color-text-primary);
     font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
@@ -1036,8 +1034,8 @@ details.person-card.selected .separator-accent {
 }
 
 .tiny-btn:hover {
-    border-color: #8cc7ea;
-    color: #8cc7ea;
+    border-color: var(--color-text-secondary);
+    color: var(--color-text-secondary);
 }
 
 .overlay-list {
@@ -1060,7 +1058,7 @@ details.person-card.selected .separator-accent {
 }
 
 .letter-group {
-    border-top: 1px solid rgba(25, 41, 48, 0.08);
+    border-top: 1px solid var(--color-border);
     margin-top: 6px;
     padding-top: 4px;
 }
@@ -1073,7 +1071,7 @@ details.person-card.selected .separator-accent {
     justify-content: space-between;
     font-size: 14px;
     font-weight: 700;
-    color: #1f5f99;
+    color: var(--color-primary);
     text-transform: uppercase;
     line-height: 18px;
     padding: 2px 0 6px 0;
@@ -1084,7 +1082,7 @@ details.person-card.selected .separator-accent {
 }
 
 .letter-toggle {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     font-size: 0.95rem;
     font-weight: 700;
 }
@@ -1102,20 +1100,20 @@ details.person-card.selected .separator-accent {
 }
 
 #places-index-list .place-list-btn {
-    border: 1px solid rgba(25, 41, 48, 0.08);
-    border-left: 4px solid rgba(140, 199, 234, 0.55);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid color-mix(in srgb, var(--color-secondary) 55%, transparent);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 #places-index-list .place-list-btn:hover {
-    border-color: #8cc7ea;
-    box-shadow: 0 2px 6px rgba(25, 41, 48, 0.06);
+    border-color: var(--color-text-secondary);
+    box-shadow: 0 2px 6px var(--color-border);
 }
 
 #places-index-list .place-list-btn.active {
-    border-left-color: #1f5f99;
-    background: rgba(31, 95, 153, 0.06);
-    box-shadow: 0 2px 8px rgba(25, 41, 48, 0.08);
+    border-left-color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+    box-shadow: 0 2px 8px var(--color-border);
 }
 
 .overlay-row {
@@ -1147,7 +1145,7 @@ details.person-card.selected .separator-accent {
 
 .overlay-empty,
 .people-empty {
-    color: #192930;
+    color: var(--color-text-primary);
     font-size: 12px;
     line-height: 16px;
     opacity: 0.75;
@@ -1193,7 +1191,7 @@ details.person-card.selected .separator-accent {
 
 .cb-main-selected-place-label .gaelic,
 .cb-inset-selected-place-label .gaelic {
-    color: #1f5f99;
+    color: var(--color-primary);
     font-size: var(--label-font-size);
     font-weight: 700;
     line-height: var(--label-line-height);
@@ -1201,7 +1199,7 @@ details.person-card.selected .separator-accent {
 
 .cb-main-selected-place-label .english,
 .cb-inset-selected-place-label .english {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     font-size: var(--label-font-size);
     font-weight: 700;
     line-height: var(--label-line-height);
@@ -1209,7 +1207,7 @@ details.person-card.selected .separator-accent {
 
 .cb-main-selected-place-label .separator,
 .cb-inset-selected-place-label .separator {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     font-size: var(--label-font-size);
     font-weight: 700;
     line-height: var(--label-line-height);
@@ -1219,7 +1217,7 @@ details.person-card.selected .separator-accent {
 .section-title {
     font-size: 16px;
     font-weight: 700;
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     line-height: 18px;
     text-transform: none;
     margin: 0 0 6px 0;
@@ -1238,7 +1236,7 @@ details.person-card.selected .separator-accent {
     max-width: 420px;
     font-size: 14px;
     line-height: 20px;
-    color: rgba(25, 41, 48, 0.75);
+    color: var(--color-text-secondary);
 }
 
 .location-intro::after,
@@ -1247,7 +1245,7 @@ details.person-card.selected .separator-accent {
     display: block;
     width: 48px;
     height: 1px;
-    background: rgba(25, 41, 48, 0.1);
+    background: var(--color-border);
     margin: 10px auto 0 auto;
 }
 
@@ -1304,15 +1302,15 @@ details.person-card.selected .separator-accent {
 }
 
 .gaelic-dark {
-    color: #1f5f99;
+    color: var(--color-primary);
 }
 
 .english-accent {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
 }
 
 .separator-accent {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
 }
 
 .btn-bilingual {
@@ -1338,7 +1336,7 @@ details.person-card.selected .separator-accent {
 .place-title {
     font-size: 20px;
     font-weight: 700;
-    color: #1f5f99;
+    color: var(--color-primary);
     line-height: 24px;
     margin: 0 0 4px 0;
 }
@@ -1346,10 +1344,10 @@ details.person-card.selected .separator-accent {
 .place-meta {
     font-size: 13px;
     line-height: 18px;
-    color: #192930;
+    color: var(--color-text-primary);
     margin-bottom: 8px;
     padding-bottom: 8px;
-    border-bottom: 1px solid rgba(25, 41, 48, 0.08);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .info-header {
@@ -1357,8 +1355,8 @@ details.person-card.selected .separator-accent {
 }
 
 .associated-box {
-    background: #f5f9fc;
-    border-left: 4px solid #8cc7ea;
+    background: var(--color-surface);
+    border-left: 4px solid var(--color-text-secondary);
     border-radius: 6px;
     padding: 8px 10px;
     margin-bottom: 12px;
@@ -1390,9 +1388,9 @@ details.person-card.selected .separator-accent {
 }
 
 .person-card {
-    background: #ffffff;
-    border: 1px solid rgba(25, 41, 48, 0.08);
-    border-left: 4px solid #8cc7ea;
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-text-secondary);
     border-radius: 6px;
     margin-bottom: 10px;
     overflow: hidden;
@@ -1407,7 +1405,7 @@ details.person-card summary {
     cursor: pointer;
     padding: 10px 12px;
     list-style: none;
-    color: #192930;
+    color: var(--color-text-primary);
     background: #fff;
     font-size: 14px;
     line-height: 19px;
@@ -1427,7 +1425,7 @@ details.person-card summary::-webkit-details-marker {
 details.person-card > summary::after {
     content: "+";
     float: right;
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     font-size: 0.95rem;
     margin-left: 1rem;
     font-weight: 700;
@@ -1444,8 +1442,8 @@ details.person-card > summary .person-summary-name {
 
 .metadata {
     padding: 10px 12px 12px 12px;
-    border-top: 1px solid rgba(25, 41, 48, 0.06);
-    background: #f7fbfe;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
 }
 
 .meta-block {
@@ -1477,7 +1475,7 @@ details.person-card > summary .person-summary-name {
 .meta-label {
     font-size: 12px;
     font-weight: 700;
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     line-height: 16px;
     text-transform: uppercase;
     margin-bottom: 1px;
@@ -1485,7 +1483,7 @@ details.person-card > summary .person-summary-name {
 
 .meta-value,
 .meta-inline-value {
-    color: #192930;
+    color: var(--color-text-primary);
     word-break: break-word;
     font-size: 13px;
     line-height: 17px;
@@ -1523,10 +1521,10 @@ details.person-card > summary .person-summary-name {
     max-width: 132px;
     box-sizing: border-box;
     padding: 8px 12px;
-    border: 1px solid rgba(25, 41, 48, 0.15);
+    border: 1px solid var(--color-border);
     border-radius: 999px;
-    background: #ffffff;
-    color: #1f5f99;
+    background: var(--color-surface-card);
+    color: var(--color-primary);
     text-decoration: none;
     font-size: 12px;
     font-weight: 700;
@@ -1536,15 +1534,15 @@ details.person-card > summary .person-summary-name {
 
 .person-page-link-btn:hover,
 .recordings-link-btn:hover {
-    border-color: #8cc7ea;
-    color: #8cc7ea;
+    border-color: var(--color-text-secondary);
+    color: var(--color-text-secondary);
 }
 
 .empty {
-    color: #192930;
+    color: var(--color-text-primary);
     background: #fff;
-    border: 1px dashed rgba(25, 41, 48, 0.12);
-    border-left: 4px solid #8cc7ea;
+    border: 1px dashed var(--color-border);
+    border-left: 4px solid var(--color-text-secondary);
     border-radius: 6px;
     padding: 12px;
     font-size: 13px;
@@ -1562,10 +1560,10 @@ details.person-card > summary .person-summary-name {
     box-sizing: border-box;
     padding: 18px;
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0.92), rgba(247, 251, 254, 0.92));
-    border: 1px dashed rgba(25, 41, 48, 0.12);
-    border-left: 4px solid rgba(140, 199, 234, 0.95);
+    border: 1px dashed var(--color-border);
+    border-left: 4px solid color-mix(in srgb, var(--color-secondary) 95%, transparent);
     border-radius: 6px;
-    color: rgba(25, 41, 48, 0.82);
+    color: var(--color-text-secondary);
     text-align: center;
 }
 
@@ -1574,7 +1572,7 @@ details.person-card > summary .person-summary-name {
     z-index: 1;
     display: inline-block;
     max-width: 280px;
-    color: #1f5f99;
+    color: var(--color-primary);
     font-size: 16px;
     line-height: 22px;
     font-weight: 700;
@@ -1584,32 +1582,32 @@ details.person-card > summary .person-summary-name {
     content: "";
     position: absolute;
     inset: 12px;
-    border: 1px dashed rgba(25, 41, 48, 0.05);
+    border: 1px dashed var(--color-border);
     border-radius: 4px;
     pointer-events: none;
 }
 
 .english-highlight-place {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
 }
 
 .english-highlight-person {
-    color: #8cc7ea;
+    color: var(--color-text-secondary);
     font-style: normal;
 }
 
 .person-summary-name {
     display: inline;
-    color: #1f5f99;
+    color: var(--color-primary);
 }
 
 .people-letter-heading {
     margin: 6px 0 2px 0;
     padding-top: 4px;
-    border-top: 1px solid rgba(25, 41, 48, 0.08);
+    border-top: 1px solid var(--color-border);
     font-size: 14px;
     font-weight: 700;
-    color: #1f5f99;
+    color: var(--color-primary);
     text-transform: uppercase;
 }
 
@@ -1617,16 +1615,16 @@ details.person-card > summary .person-summary-name {
     width: 100%;
     text-align: left;
     padding: 8px 10px;
-    border: 1px solid rgba(25, 41, 48, 0.1);
+    border: 1px solid var(--color-border);
     border-radius: 4px;
     background: #fff;
     cursor: pointer;
     font: inherit;
-    color: #192930;
+    color: var(--color-text-primary);
 }
 
 .people-jump-btn:hover {
-    border-color: #8cc7ea;
+    border-color: var(--color-text-secondary);
 }
 
 .people-name-line {
@@ -1655,7 +1653,7 @@ details.person-card > summary .person-summary-name {
     pointer-events: auto;
     margin: 0 !important;
     background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(25, 41, 48, 0.12);
+    border: 1px solid var(--color-border);
     border-radius: 4px;
     padding: 2px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
@@ -1779,8 +1777,8 @@ details.person-card > summary .person-summary-name {
     align-items: center;
     gap: 5px;
     padding: 5px;
-    background: rgba(31, 95, 153, 0.08);
-    border: 1px solid rgba(31, 95, 153, 0.2);
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
     border-radius: 10px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     backdrop-filter: blur(2px);
@@ -1790,10 +1788,10 @@ details.person-card > summary .person-summary-name {
     width: 84px;
     height: 66px;
     padding: 0;
-    border: 1px solid rgba(31, 95, 153, 0.18);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
     border-radius: 8px;
-    background: #eaf4fb;
-    box-shadow: 0 1px 4px rgba(31, 95, 153, 0.05);
+    background: var(--color-surface);
+    box-shadow: 0 1px 4px color-mix(in srgb, var(--color-primary) 5%, transparent);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1808,26 +1806,26 @@ details.person-card > summary .person-summary-name {
 }
 
 .map-view-btn:hover {
-    border-color: #1f5f99;
-    background: #f4faff;
-    box-shadow: 0 2px 8px rgba(31, 95, 153, 0.12);
+    border-color: var(--color-primary);
+    background: var(--color-surface);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--color-primary) 12%, transparent);
     transform: translateY(-1px);
 }
 
 .map-view-btn:focus-visible {
     outline: none;
-    border-color: #1f5f99;
+    border-color: var(--color-primary);
     box-shadow:
-        0 0 0 2px rgba(140, 199, 234, 0.4),
-        0 2px 8px rgba(31, 95, 153, 0.12);
+        0 0 0 2px color-mix(in srgb, var(--color-secondary) 40%, transparent),
+        0 2px 8px color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .map-view-btn.is-active {
-    background: #ffffff;
-    border-color: rgba(31, 95, 153, 0.32);
+    background: var(--color-surface-card);
+    border-color: color-mix(in srgb, var(--color-primary) 32%, transparent);
     box-shadow:
-        0 0 0 2px rgba(140, 199, 234, 0.38),
-        0 2px 10px rgba(31, 95, 153, 0.12);
+        0 0 0 2px color-mix(in srgb, var(--color-secondary) 38%, transparent),
+        0 2px 10px color-mix(in srgb, var(--color-primary) 12%, transparent);
     transform: translateY(-1px);
 }
 
@@ -1859,7 +1857,7 @@ details.person-card > summary .person-summary-name {
     bottom: auto;
     width: 40px;
     height: 40px;
-    border: 1px solid rgba(25, 41, 48, 0.12);
+    border: 1px solid var(--color-border);
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.96);
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
@@ -1872,7 +1870,7 @@ details.person-card > summary .person-summary-name {
 }
 
 .map-controls-btn:hover {
-    border-color: #8cc7ea;
+    border-color: var(--color-text-secondary);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -1883,7 +1881,7 @@ details.person-card > summary .person-summary-name {
 }
 
 .map-controls-btn svg * {
-    stroke: #1f5f99;
+    stroke: var(--color-primary);
 }
 
 .map-controls-popup {
@@ -1971,7 +1969,7 @@ details.person-card > summary .person-summary-name {
         min-width: 0;
         min-height: min(60vh, calc(var(--app-viewport-height) * 0.58));
         border-right: none;
-        border-bottom: 1px solid rgba(25, 41, 48, 0.08);
+        border-bottom: 1px solid var(--color-border);
     }
 
     .map-panel {
@@ -2086,5 +2084,225 @@ details.person-card > summary .person-summary-name {
     .inset-toggle-btn {
         right: 60px;
         top: 12px;
+    }
+}
+
+.page-map {
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+}
+.page-map .content {
+    min-width: 0;
+}
+.page-map .side-panel {
+    flex: 0 0 clamp(360px, 29vw, 460px);
+    min-width: 0;
+    max-width: 460px;
+    padding: 20px;
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    gap: 16px;
+}
+.page-map .side-panel-mode-toggle {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-border);
+}
+.page-map .mode-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 4px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: normal;
+}
+.page-map .mode-btn.active {
+    background: transparent;
+    border-bottom-color: var(--color-primary);
+}
+.page-map .mode-btn .separator-accent {
+    display: none;
+}
+.page-map .mode-btn .english-accent {
+    font-size: 12px;
+    font-weight: 400;
+}
+.page-map .mode-btn.active .gaelic-dark,
+.page-map .mode-btn:hover .gaelic-dark {
+    color: var(--color-primary);
+}
+.page-map .mode-btn:not(.active) .gaelic-dark {
+    color: var(--color-text-secondary);
+}
+.page-map .panel-view,
+.page-map .places-index-wrap,
+.page-map .people-list,
+.page-map .places-index-list,
+.page-map .traditions-index-list {
+    min-width: 0;
+    max-width: 100%;
+}
+.page-map .bilingual-intro-grid {
+    font-size: 12px;
+    line-height: 1.6;
+    gap: 10px;
+}
+.page-map .info-header {
+    background: transparent;
+}
+.page-map .place-list-btn,
+.page-map .tradition-community-btn,
+.page-map .person-card {
+    border-color: var(--color-border);
+    border-left: 3px solid var(--color-secondary);
+    border-radius: 6px;
+    box-shadow: none;
+}
+.page-map .place-list-btn,
+.page-map .tradition-community-btn {
+    padding: 12px;
+    line-height: 1.5;
+}
+.page-map .place-list-btn.active,
+.page-map .tradition-community-btn.active,
+.page-map details.person-card.selected {
+    border-left-color: var(--color-primary);
+    background: var(--color-surface);
+    box-shadow: none;
+    transform: none;
+    animation: none;
+}
+.page-map .place-list-meta {
+    text-transform: none;
+    color: var(--color-text-tertiary);
+    font-size: 12px;
+}
+.page-map .english-highlight-place,
+.page-map .english-highlight-person,
+.page-map .english-accent,
+.page-map .separator-accent {
+    color: var(--color-text-secondary);
+}
+.page-map .place-list-name,
+.page-map .person-summary-name {
+    overflow-wrap: anywhere;
+    font-weight: 500;
+}
+.page-map .person-page-link-btn,
+.page-map .recordings-link-btn,
+.page-map .map-reset-btn,
+.page-map .tiny-btn,
+.page-map .traditions-show-all-btn {
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    color: var(--color-primary);
+    font-family: var(--font-primary);
+    font-weight: 500;
+    text-transform: none;
+}
+.page-map .person-page-link-btn:hover,
+.page-map .recordings-link-btn:hover,
+.page-map .map-reset-btn:hover,
+.page-map .tiny-btn:hover,
+.page-map .traditions-show-all-btn:hover {
+    background: var(--color-surface);
+    border-color: var(--color-primary-dark);
+    color: var(--color-primary-dark);
+}
+.page-map button:focus-visible,
+.page-map a:focus-visible,
+.page-map summary:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+.page-map .meta-top-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    flex-wrap: wrap;
+}
+.page-map .meta-top-item-button {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+}
+.page-map .meta-top-item-button .person-page-link-btn {
+    width: auto;
+    max-width: 100%;
+    white-space: normal;
+}
+.page-map .floating-panel {
+    border-color: var(--color-border);
+    box-shadow: 0 4px 16px rgb(26 23 54 / 8%);
+}
+.page-map .filters-controls {
+    flex-wrap: wrap;
+}
+.page-map .filters-controls .tiny-btn {
+    flex: 1 1 10rem;
+    min-width: 0;
+    max-width: 100%;
+}
+.page-map .filters-controls .btn-bilingual {
+    white-space: normal;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.page-map .overlay-empty-state {
+    font-weight: 400;
+    line-height: 1.6;
+}
+.page-map .overlay-empty-default {
+    background: var(--color-surface);
+    font-weight: 400;
+}
+@media (max-width: 1250px) {
+    .page-map .side-panel {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: none;
+        height: clamp(320px, 48vh, 480px);
+        min-height: 0;
+        padding: 16px;
+    }
+    .page-map .map-panel {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+@media (max-width: 600px) {
+    body:has(.page-map) .footer-logos {
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 100%;
+    }
+    .page-map .side-panel {
+        padding: 12px;
+        gap: 12px;
+    }
+    .page-map .index-controls-row {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .page-map .index-controls-right {
+        margin-left: 0;
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+    .page-map .bilingual-intro-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-map .map-controls-popup {
+        left: 12px;
+        right: 12px;
+        max-width: none;
+        min-width: 0;
+        width: auto;
     }
 }

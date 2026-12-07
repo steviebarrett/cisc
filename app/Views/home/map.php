@@ -1,5 +1,5 @@
 <script src="<?= base_path('/assets/js/vendor/plotly-3.5.0.min.js') ?>"></script>
-<link rel="stylesheet" href="<?= base_path('/assets/css/map.css') ?>">
+<link rel="stylesheet" href="<?= base_path('/assets/css/map.css') ?>?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/map.css') ?>">
 </head>
 
 <body>

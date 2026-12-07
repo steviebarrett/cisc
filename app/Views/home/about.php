@@ -58,6 +58,6 @@ $fullWidth = true;
 
         <p>For inquiries about the collection, research access, or partnership opportunities, please contact the Director of the revitalized Gaelstream project, Dr. Heather Sparling.</p>
 
-        <p><a href="mailto:heather_sparling@cbu.ca" title="heather_sparling@cbu.ca">heather_sparling@cbu.ca</a></p>
+        <p><a href="mailto:languageinlyrics@gmail.com" title="languageinlyrics@gmail.com">languageinlyrics@gmail.com</a></p>
     </section>
 </main>

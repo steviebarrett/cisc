@@ -47,6 +47,7 @@ $logoPath = $isHome
                 <li><?= nav_link(base_path('/about'), 'About', 'about', $activeNav) ?></li>
                 <li><?= nav_link(base_path('/how_to_use'), 'How To Use', 'how_to_use', $activeNav) ?></li>
                 <li><?= nav_link(base_path('/thanks'), 'Thanks', 'thanks', $activeNav) ?></li>
+                <li><?= nav_link(base_path('/permissions'), 'Permissions', 'permissions', $activeNav) ?></li>
             </ul>
         </li>
     </ul>

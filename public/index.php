@@ -224,6 +224,7 @@ $routes = [
     ['GET', '#^/about$#', fn() => (new HomeController())->about()],
     ['GET', '#^/how_to_use#', fn() => (new HomeController())->how_to_use()],
     ['GET', '#^/thanks$#', fn() => (new HomeController())->thanks()],
+    ['GET', '#^/permissions$#', fn() => (new HomeController())->permissions()],
     ['GET', '#^/map$#', fn() => (new HomeController())->show_map()],
     ['GET', '#^/recordings/?$#', fn() => (new RecordingController())->index()],
     ['GET', '#^/recordings/([^/]+)/?$#', fn($id) => (new RecordingController())->show($id)],

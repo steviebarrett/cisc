@@ -45,5 +45,11 @@ final class HomeController extends Controller
         ]);
     }
 
+    public function permissions(): void
+    {
+        $this->render('home/permissions', []);
+    }
+
+
 
 }

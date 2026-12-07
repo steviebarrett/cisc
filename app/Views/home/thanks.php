@@ -130,6 +130,7 @@ $fullWidth = true;
                                     <li class="list-group-item">Lawrence MacDonald, Brook Village</li>
                                     <li class="list-group-item">Nona MacDonald-Dyke, North Shore</li>
                                     <li class="list-group-item">Pauline MacDonald, Port Hawkesbury</li>
+                                <li class="list-group-item">Dr. Shamus Y. MacDonald, Antigonish</li>
                                     <li class="list-group-item">Theresa MacDonell, Judique</li>
                                     <li class="list-group-item">Frances MacEachen, Little Judique</li>
                                     <li class="list-group-item">Hughie "The Barber" MacEachen, Port Hawkesbury</li>
@@ -178,6 +179,7 @@ $fullWidth = true;
                                     <li class="list-group-item">Wesley &amp; Donna MacLean, Scotsville</li>
                                     <li class="list-group-item">Judy MacLellan, Ottawa Brook</li>
                                     <li class="list-group-item">Leonard MacLellan, Valleyview, Alberta</li>
+                                <li class="list-group-item">Megan Rankin-MacLellan, Mabou Harbour</li>
                                     <li class="list-group-item">Neila MacLellan, Hector's Point</li>
                                     <li class="list-group-item">Patricia "Tish" MacLellan, Strathlorne</li>
                                     <li class="list-group-item">Roddie MacLennan, Halifax, Deepdale</li>
@@ -196,6 +198,7 @@ $fullWidth = true;
                                     <li class="list-group-item">Mary Lou &amp; Hughie MacNeil, Benacadie</li>
                                     <li class="list-group-item">Peggy MacNeil, Iona</li>
                                     <li class="list-group-item">Theresa MacNeil, Antigonish</li>
+                                <li class="list-group-item">Theresa MacNeil, Dartmouth</li>
                                     <li class="list-group-item">Doreen MacLeod MacRae, Gabarus/Point Edward</li>
                                     <li class="list-group-item">MA MacPherson, Creignish</li>
                                     <li class="list-group-item">Hugh MacSween, Halifax</li>
@@ -269,7 +272,6 @@ $fullWidth = true;
             <li class="list-group-item">Mary Jane Lamond (Project Coordinator)</li>
             <li class="list-group-item">Màiri Britton (Project Coordinator)</li>
             <li class="list-group-item">Hannah Krebs</li>
-            <li class="list-group-item">Chelsey MacPherson</li>
             <li class="list-group-item">Emily MacDonald</li>
             <li class="list-group-item">Brittany Rankin-MacDonald</li>
             <li class="list-group-item">Angus MacLeod</li>
@@ -278,12 +280,17 @@ $fullWidth = true;
             <li class="list-group-item">Carmen MacArthur</li>
         </ul>
 
-        <h5>Student Researchers:</h5>
+        <h5>Graduate Student Researchers:</h5>
+        <ul>
+            <li class="list-group-item">Chelsey MacPherson</li>
+            <li class="list-group-item">Robert Pringle</li>
+        </ul>
+
+        <h5>Undergraduate Student Researchers:</h5>
         <ul>
             <li class="list-group-item">Kaleb Deleskie</li>
             <li class="list-group-item">Erin MacKinnon</li>
             <li class="list-group-item">Vincent McDonald</li>
-            <li class="list-group-item">Robert Pringle</li>
             <li class="list-group-item">Sarah Turnbull</li>
         </ul>
 

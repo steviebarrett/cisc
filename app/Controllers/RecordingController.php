@@ -83,6 +83,7 @@ final class RecordingController extends Controller {
         }
 
         $transcriptionText = trim((string)($rec['transcription_text'] ?? ''));
+
         if ($transcriptionText === '') {
             http_response_code(404);
             echo 'No transcription available';
@@ -97,6 +98,11 @@ final class RecordingController extends Controller {
         header('Content-Length: ' . strlen($transcriptionText));
 
         echo $transcriptionText;
+        echo <<<TEXT
+            \n\n\nTàr-sgrìobhadh bho Sruth nan Gàidheal: Cruinneachadh Beul-aithris Ghàidhlig Cheap Breatuinn 
+            \nTranscription from Gaelstream: The Cape Breton Gaelic Folklore Collection
+            \nhttps://gaelstream.dasg.ac.uk
+TEXT;
         exit;
     }
 }

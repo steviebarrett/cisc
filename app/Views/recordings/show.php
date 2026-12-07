@@ -66,15 +66,28 @@ $transcriptionHtml = $transcriptionQ !== ''
     ? highlight_html_ga((string)($rec['transcription_html'] ?? ''), $transcriptionQ)
     : (string)($rec['transcription_html'] ?? '');
 // Note - I remove <br>s and empty <p> tags so display can properly be handled by p margins and line height
+
+$transcriptionNoteHtml = <<<HTML
+<section style="margin:3em 0 0 -22em; text-align: center; font-size: 0.8em;">
+    Tàr-sgrìobhadh bho <br> 
+    Sruth nan Gàidheal: Cruinneachadh Beul-aithris Ghàidhlig Cheap Breatuinn <br>
+    Transcription from <br>
+    Gaelstream: The Cape Breton Gaelic Folklore Collection <br>
+    <a href="https://gaelstream.dasg.ac.uk" title="Gaelstream">https://gaelstream.dasg.ac.uk</a>
+</section>
+HTML;
+
 $transcriptionHtml = preg_replace('~<br\s*/?>~i', '<br>', $transcriptionHtml) ?? $transcriptionHtml;
 $transcriptionHtml = preg_replace('~<p\b[^>]*>\s*(?:&nbsp;|\x{00A0}|\s)*</p>~iu', '', $transcriptionHtml) ?? $transcriptionHtml;
     $transcriptionText = (string)($rec['transcription_text'] ?? '');
     $hasTranscription = (trim($transcriptionHtml) !== '') || (trim($transcriptionText) !== '');
 
+    $transcriptionHtml .= $transcriptionNoteHtml ?? '';
+
     $usePublicationNote = false;
     if (!$hasTranscription && !empty($rec['notes3_publications'])) {
-    $usePublicationNote = true;
-    $transcriptionHtml = nl2br(e((string)$rec['notes3_publications']));
+        $usePublicationNote = true;
+        $transcriptionHtml = nl2br(e((string)$rec['notes3_publications']));
     }
 
     $notes = [
